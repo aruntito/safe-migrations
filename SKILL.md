@@ -1,0 +1,112 @@
+---
+name: safe-migrations
+description: Run database and data migrations without downtime or loss. Use when changing schemas, moving data, backfilling or migrating platforms. Covers: backup and proven restore before touching production data; expand then contract; reversible steps with rollback tested on staging copy; locking and long transactions measured on realistic data volume. For founders, builders, creators and teams using Muse, ChatGPT, Codex, Cursor, Grok Bot or any AI agent who want the result done right first time, without the common mistakes, rework, lost trust or wasted money.
+license: MIT
+metadata:
+  author: Arun Dharavath
+  version: "0.1.0"
+---
+
+# Migrations Safe
+
+Migrations touch the one thing you cannot recreate: user data.
+
+## The method
+
+1. Backup and proven restore before touching production data.
+2. Expand then contract: add new, dual-write, backfill batched, then remove old.
+3. Reversible steps with rollback tested on staging copy.
+4. Locking and long transactions measured on realistic data volume.
+5. Verify counts and checksums after.
+6. monitor errors through the window.
+
+## Rules
+
+- Never migrate and deploy breaking code in one step.
+- Friday night is not migration time.
+- Teach the reflex: backup, expand-contract, verify counts.
+
+## When to use this
+
+Use safe-migrations when when changing schemas, moving data, backfilling or migrating platforms. Do not use it as a substitute for the specialist skill that owns the actual task; this skill governs how the work is approached, checked and finished.
+
+
+## What, why, who, how
+
+**What:** Run database and data migrations without downtime or loss.
+
+**Why:** Migrations touch the one thing you cannot recreate: user data. Without this skill, the work usually fails in the predictable ways listed under anti-patterns, and the failure is discovered late, when fixing it costs the most.
+
+**Who:** Founders, builders, creators, freelancers and teams using an AI agent for this work, and the AI itself, which needs explicit guardrails instead of vibes. Beginners get a safe default path; experienced operators get a checklist that catches the step they would have skipped under time pressure.
+
+**How:** Follow the method in order: Backup and proven restore before touching production data; Expand then contract; Reversible steps with rollback tested on staging copy; Locking and long transactions measured on realistic data volume; Verify counts and checksums after; monitor errors through the window; Backup and proven restore before touching production data; Expand then contract; Reversible steps with rollback tested on staging copy; Locking and long transactions measured on realistic data volume; Verify counts and checksums after; monitor errors through the window. Each step produces evidence for the next; skipping a step is a decision that must be named, not an accident.
+
+**When:** Use it when when changing schemas, moving data, backfilling or migrating platforms. Earlier is cheaper: most corrections in this area cost ten times more after launch, sending, merging or publishing.
+
+**Where:** In the repo, document, thread or product surface where the work actually lives, so the next person or agent finds the evidence in context, not in a chat that scrolls away.
+
+**Why yes:** Because the cost is minutes of structure and the payoff is fewer reworks, fewer broken promises, and results another person can verify without trusting your memory.
+
+**Why not:** Do not apply it mechanically to trivial, reversible, low-stakes tasks where the overhead exceeds the risk, and do not let the checklist replace judgement: if reality contradicts the method, name the contradiction, adapt, and record why.
+
+## Diagram
+
+```mermaid
+flowchart TD
+    S0["Backup and proven restore before touching"] --> S1["Expand then contract"] --> S2["Reversible steps with rollback tested on s"] --> S3["Locking and long transactions measured on"] --> S4["Verify counts and checksums after"] --> S5["monitor errors through the window"]
+```
+
+Read the diagram top to bottom: each box must produce evidence the next box can rely on. If a box cannot be completed honestly, stop there and say what is missing instead of skipping ahead.
+
+## Worked example
+
+A realistic run looks like this, in order:
+
+1. Backup and proven restore before touching production data.
+2. Expand then contract: add new, dual-write, backfill batched, then remove old.
+3. Reversible steps with rollback tested on staging copy.
+4. Locking and long transactions measured on realistic data volume.
+5. Verify counts and checksums after.
+6. monitor errors through the window.
+
+The output is not just the final artefact. It is the artefact plus the evidence trail: what was checked, what changed, what remains uncertain, and what the next owner should do.
+
+## Anti-patterns this prevents
+
+- Never migrate and deploy breaking code in one step.
+- Friday night is not migration time.
+- Teach the reflex: backup, expand-contract, verify counts.
+
+## Finish checklist
+
+- [ ] Backup and proven restore before touching
+- [ ] Expand then contract
+- [ ] Reversible steps with rollback tested on s
+- [ ] Locking and long transactions measured on
+- [ ] Verify counts and checksums after
+- [ ] monitor errors through the window
+- [ ] Result verified against the original request, not against effort spent
+- [ ] Uncertainties and skipped checks named plainly
+- [ ] Next step and owner clear
+
+## Numbers, honestly
+
+Real numbers for this skill, no invented statistics:
+
+- Method steps: 12. Skipping one is a named decision, not a shortcut.
+- Kit size: 99 skills, locked. This is one of them, with its own repo and evals.
+- Cost of doing it: minutes of structure before the work starts.
+- Cost of skipping it: rework after the work looks finished, which is where trust and money actually leak.
+- Pass bar: every checklist item done, or the skipped item named with a reason.
+
+Illustrative chart, effort against rework. This is a shape to think with, not measured data:
+
+```mermaid
+xychart-beta
+    title "Structure early vs rework late (illustrative)"
+    x-axis ["Skip steps", "Some steps", "Full method"]
+    y-axis "Relative cost" 0 --> 10
+    bar [9, 5, 2]
+```
+
+Plain rule: spend the small cost early, in the open, where it is cheap. Late fixes are private, rushed and expensive.
