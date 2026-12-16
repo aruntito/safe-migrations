@@ -2,7 +2,7 @@
 
 Run database and data migrations without downtime or loss. Use when changing schemas, moving data, backfilling or migrating platforms. Covers backup and proven restore before touching production data; expand then contract; reversible steps with rollback tested on staging copy; locking and long transactions measured on realistic data volume. For founders, builders, creators and teams using Muse, ChatGPT, Codex, Cursor, Grok Bot or any AI agent who want the result done right first time, without the common mistakes, rework, lost trust or wasted money.
 
-Part of the 99-skill locked one-stop kit at [aruntito/skills](https://github.com/aruntito/skills), built around the mistakes everyone makes with AI. Works with Muse, ChatGPT, Codex, Cursor, Grok Bot and any AI agent.
+Part of the 99-skill locked kit at [aruntito/skills](https://github.com/aruntito/skills). Works with Muse, ChatGPT, Codex, Cursor, Grok Bot and any AI agent.
 
 ## Install
 
@@ -10,9 +10,7 @@ Part of the 99-skill locked one-stop kit at [aruntito/skills](https://github.com
 npx skills add aruntito/safe-migrations
 ```
 
-Or install the full kit: `npx skills add aruntito/skills --all`
-
-Each AI installs through its own route. See [PORTABILITY.md](PORTABILITY.md) for Muse, Dots, Grok Bot, Claude Code, ChatGPT, Codex, Cursor, Copilot, Gemini CLI, bots, and a paste-in fallback for any AI.
+Full kit: `npx skills add aruntito/skills --all`. Each AI installs through its own route, see [PORTABILITY.md](PORTABILITY.md).
 
 ## The skill, explained
 
@@ -26,7 +24,7 @@ Migrations touch the one thing you cannot recreate: user data.
 3. Reversible steps with rollback tested on staging copy.
 4. Locking and long transactions measured on realistic data volume.
 5. Verify counts and checksums after.
-6. monitor errors through the window.
+6. Monitor errors through the window.
 
 ## Rules
 
@@ -47,7 +45,7 @@ Use safe-migrations when changing schemas, moving data, backfilling or migrating
 
 **Who:** Anyone doing this work with an AI agent, especially when changing schemas, moving data, backfilling or migrating platforms, plus the agent itself, which needs the guardrails written down. If you already do this well, use it as the checklist that catches the skipped step.
 
-**How:** Work the 12 method steps below in order, starting with: Backup and proven restore before touching production data. Keep the evidence each step produces; the next step depends on it.
+**How:** Work the 6 method steps below in order, starting with: Backup and proven restore before touching production data. Keep the evidence each step produces; the next step depends on it.
 
 **When:** Use it when changing schemas, moving data, backfilling or migrating platforms. Earlier is cheaper: corrections get harder and more expensive after launch, sending, merging or publishing.
 
@@ -68,22 +66,22 @@ Read it top to bottom. Each box in safe migrations must leave evidence the next 
 
 ## Worked example
 
-A realistic run looks like this, in order:
+Scenario: you are changing schemas, moving data, backfilling or migrating platforms. A careful run:
 
-1. Backup and proven restore before touching production data.
-2. Expand then contract: add new, dual-write, backfill batched, then remove old.
-3. Reversible steps with rollback tested on staging copy.
-4. Locking and long transactions measured on realistic data volume.
-5. Verify counts and checksums after.
-6. monitor errors through the window.
+1. Backup and proven restore before touching production data.. Evidence noted before moving on.
+2. Expand then contract: add new, dual-write, backfill batched, then remove old.. Evidence noted before moving on.
+3. Reversible steps with rollback tested on staging copy.. Evidence noted before moving on.
+4. Locking and long transactions measured on realistic data volume.. Evidence noted before moving on.
+5. Verify counts and checksums after.. Evidence noted before moving on.
+6. Monitor errors through the window.. Evidence noted before moving on.
 
-The output is the safe migrations result plus its evidence trail: checked, changed, still uncertain, and what happens next.
+The output is the safe-migrations result plus its evidence trail: checked, changed, still uncertain, and what happens next.
 
 ## Anti-patterns this prevents
 
-- Never migrate and deploy breaking code in one step.
-- Friday night is not migration time.
-- Teach the reflex: backup, expand-contract, verify counts.
+- Ignoring this rule: never migrate and deploy breaking code in one step.
+- Ignoring this rule: friday night is not migration time.
+- Ignoring this rule: teach the reflex: backup, expand-contract, verify counts.
 
 ## Finish checklist
 
@@ -92,7 +90,7 @@ The output is the safe migrations result plus its evidence trail: checked, chang
 - [ ] Reversible steps with rollback tested on s
 - [ ] Locking and long transactions measured on
 - [ ] Verify counts and checksums after
-- [ ] monitor errors through the window
+- [ ] Monitor errors through the window
 - [ ] Result verified against the original request, not against effort spent
 - [ ] Uncertainties and skipped checks named plainly
 - [ ] Next step and owner clear
@@ -101,13 +99,13 @@ The output is the safe migrations result plus its evidence trail: checked, chang
 
 Real numbers for this skill, no invented statistics:
 
-- Method steps: 12. Skipping one is a named decision, not a shortcut.
+- Method steps: 6. Skipping one is a named decision, not a shortcut.
 - Kit size: 99 skills, locked. This is one of them, with its own repo and evals.
 - Cost of doing it: minutes of structure before the work starts.
 - Cost of skipping it: rework after the work looks finished, which is where trust and money actually leak.
 - Pass bar: every checklist item done, or the skipped item named with a reason.
 
-Checklist items to pass: 15. Description length: 555 characters, written to trigger this skill and not its neighbours.
+Checklist items to pass: 9. Description length: 554 characters, written to trigger this skill and not its neighbours.
 
 Plain rule for safe migrations: pay the small cost early and in the open. Late fixes are rushed, private and expensive.
 
@@ -132,9 +130,9 @@ You get at the end: the safe migrations work finished, proof it was checked live
 
 ## Common mistakes
 
-- Never migrate and deploy breaking code in one step.
-- Friday night is not migration time.
-- Teach the reflex: backup, expand-contract, verify counts.
+- Rushing past step 1 (backup and proven restore before touching production data.) because the output already looks finished.
+- Rushing past step 2 (expand then contract: add new, dual-write, backfill batched, then remove old.) because the output already looks finished.
+- Rushing past step 3 (reversible steps with rollback tested on staging copy.) because the output already looks finished.
 
 ## If it goes wrong
 
@@ -152,10 +150,6 @@ Stop before the damage spreads. For safe-migrations, first protect what cannot b
 
 Pair safe-migrations with brief-first when the request is vague, think-first before you act, and verify-first before you claim it is done.
 
-## Complete kit
-
-This dedicated repo mirrors [aruntito/skills](https://github.com/aruntito/skills), the source of truth. 99 skills locked, covering foundation, build, security, business, planning, writing, AI and career. No skill 100. Existing skills only get stronger.
-
 ## License
 
-MIT. See [LICENSE](LICENSE). By Arun Dharavath, Founder and CEO of TITORA.
+MIT. By Arun Dharavath, Founder and CEO of TITORA.
